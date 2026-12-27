@@ -10,8 +10,8 @@ Owners and publishers: Kanishk and Alok.
 
 ## Before taking orders
 - Confirm each product's size, condition and stock availability.
-- WhatsApp orders use the number configured in config.js.
+- WhatsApp and SMS orders use the same store mobile number configured in config.js.
 - Add your support email and verified UPI details as needed.
-- This starter sends order details to WhatsApp. It does not process card payments or automatically verify UPI payments. COD is available; payment gateway processing needs a secure backend and may incur transaction fees.
+- This starter sends order details through WhatsApp or SMS. It does not process card payments or automatically verify UPI payments. COD is available; payment gateway processing needs a secure backend and may incur transaction fees.
 
 Hosting on GitHub Pages has no mandatory monthly/yearly subscription for a public repository. A custom domain, if purchased, costs extra.

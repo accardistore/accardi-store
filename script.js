@@ -82,18 +82,42 @@ document.querySelector("#menu").onclick = () =>
   document.querySelector("#nav").classList.toggle("show");
 document.querySelector("#year").textContent = new Date().getFullYear();
 
+const channelInputs = document.querySelectorAll('input[name="channel"]');
+const sendNote = document.querySelector("#send-note");
+
+function getStoreNumber() {
+  return (config.storeNumber || config.whatsappNumber || "").replace(/\D/g, "");
+}
+
+channelInputs.forEach((input) => {
+  input.onchange = () => {
+    const number = getStoreNumber();
+    const displayNumber = number
+      ? "+" + number.slice(0, -10) + " " + number.slice(-10).replace(/(\d{5})(\d{5})/, "$1 $2")
+      : "the store";
+    sendNote.textContent =
+      input.value === "sms"
+        ? "Opening your SMS app to send to " + displayNumber + "."
+        : "Opening WhatsApp to send to " + displayNumber + ".";
+  };
+});
+
 document.querySelector("#order").onsubmit = (event) => {
   event.preventDefault();
   const details = Object.fromEntries(new FormData(event.target));
+  if (cart.length === 0) {
+    alert("Your bag is empty. Please add at least one item before sending an order.");
+    return;
+  }
   const items = cart
     .map((index) => products[index][0] + " " + money(products[index][2]))
     .join("\n");
   const total = cart.reduce((sum, index) => sum + products[index][2], 0);
-  const number = (config.whatsappNumber || "").replace(/\D/g, "");
+  const number = getStoreNumber();
 
   if (number.length < 10) {
     alert(
-      "Store WhatsApp number has not been configured yet. Please contact the owners.",
+      "Store mobile number has not been configured yet. Please contact the owners.",
     );
     return;
   }
@@ -112,10 +136,12 @@ document.querySelector("#order").onsubmit = (event) => {
       "\nPayment: " +
       details.payment,
   );
-  window.open(
-    "https://wa.me/" + number + "?text=" + message,
-    "_blank",
-  );
+
+  if (details.channel === "sms") {
+    window.location.href = "sms:+".concat(number, "?body=", message);
+  } else {
+    window.open("https://wa.me/" + number + "?text=" + message, "_blank");
+  }
 };
 
 render();

@@ -1,2 +1,2 @@
-/* WhatsApp orders and public contact links use the store number below. */
-window.ACCARDI_CONFIG={whatsappNumber:"918171687709",contactEmail:"",upiId:"",upiPayeeName:"ACCARDI"};
+/* WhatsApp and SMS orders use the same store mobile number below. */
+window.ACCARDI_CONFIG={storeNumber:"918171687709",whatsappNumber:"918171687709",contactEmail:"",upiId:"",upiPayeeName:"ACCARDI"};
