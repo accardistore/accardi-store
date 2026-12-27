@@ -1,2 +1,2 @@
-/* Add verified business contact details before accepting orders. */
-window.ACCARDI_CONFIG={whatsappNumber:"",contactEmail:"",upiId:"",upiPayeeName:"ACCARDI"};
+/* WhatsApp orders and public contact links use the store number below. */
+window.ACCARDI_CONFIG={whatsappNumber:"918171687709",contactEmail:"",upiId:"",upiPayeeName:"ACCARDI"};

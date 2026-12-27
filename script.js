@@ -1,1 +1,122 @@
-const config=window.ACCARDI_CONFIG||{};const products=[["Relaxed Wool Coat","Outerwear",8995,"https://images.unsplash.com/photo-1548624149-f2e9c7e7f5b5?auto=format&fit=crop&w=700&q=85"],["Structured Jacket","Outerwear",6995,"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"],["Silk Relaxed Shirt","Shirts",3295,"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85"],["Fine Gauge Knit","Knitwear",2995,"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=85"],["Tailored Trousers","Trousers",3995,"https://images.unsplash.com/photo-1506629905607-d9f3b8e5e7c5?auto=format&fit=crop&w=700&q=85"],["Everyday Leather Bag","Accessories",2495,"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85"],["Minimal Loafer","Accessories",4595,"https://images.unsplash.com/photo-1531310197839-ccf54634509e?auto=format&fit=crop&w=700&q=85"],["Knit Polo","Knitwear",2795,"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=85"]];let cart=[];const money=n=>"₹"+n.toLocaleString("en-IN");function render(){let f=document.querySelector("#filter").value;document.querySelector("#products").innerHTML=products.map((p,i)=>({p,i})).filter(x=>f==="all"||x.p[1]===f).map(({p,i})=>'<article class="product"><img src="'+p[3]+'" alt="'+p[0]+'"><h3>'+p[0]+'</h3><p>'+money(p[2])+'</p><button onclick="add('+i+')">ADD TO BAG +</button></article>').join("")}function add(i){cart.push(i);document.querySelector("#count").textContent=cart.length;renderCart()}function renderCart(){document.querySelector("#items").innerHTML=cart.map(i=>'<p>'+products[i][0]+' — '+money(products[i][2])+'</p>').join("")||"<p>Your bag is empty.</p>";document.querySelector("#total").textContent="Subtotal: "+money(cart.reduce((s,i)=>s+products[i][2],0))}document.querySelector("#filter").onchange=render;document.querySelector("#bag").onclick=()=>document.querySelector("#cartdlg").showModal();document.querySelector("#close").onclick=()=>document.querySelector("#cartdlg").close();document.querySelector("#menu").onclick=()=>document.querySelector("#nav").classList.toggle("show");document.querySelector("#year").textContent=new Date().getFullYear();document.querySelector("#order").onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target)),items=cart.map(i=>products[i][0]+" "+money(products[i][2])).join("%0A"),total=cart.reduce((s,i)=>s+products[i][2],0),num=(config.whatsappNumber||"").replace(/\D/g,"");if(num.length<10){alert("Store WhatsApp number has not been configured yet. Please contact the owners.");return}let msg=encodeURIComponent("ACCARDI ORDER\n"+items+"\nTotal: "+money(total)+"\nName: "+d.name+"\nPhone: "+d.phone+"\nAddress: "+d.address+"\nPayment: "+d.payment);window.open("https://wa.me/"+num+"?text="+msg,"_blank")};render();renderCart();
+const config = window.ACCARDI_CONFIG || {};
+const products = [
+  [
+    "AC Milan-Inspired White Long-Sleeve Jersey",
+    "Shirts",
+    489,
+    "images/ac-milan-white-long-sleeve.jpeg",
+    "White long-sleeve football jersey with red-and-black trim, an AC Milan crest and a 2007 Champions League final detail.",
+  ],
+  [
+    "Manchester United Black Short-Sleeve Jersey",
+    "Shirts",
+    488,
+    "images/manchester-united-black-short-sleeve.jpeg",
+    "Black short-sleeve jersey with red piping, a Manchester United crest and an AIG chest graphic.",
+  ],
+  [
+    "Manchester United Black Long-Sleeve Jersey",
+    "Shirts",
+    499,
+    "images/manchester-united-black-long-sleeve.jpeg",
+    "Black long-sleeve jersey with red piping, a Manchester United crest and an AIG chest graphic.",
+  ],
+];
+
+let cart = [];
+const money = (amount) => "₹" + amount.toLocaleString("en-IN");
+
+function render() {
+  const filter = document.querySelector("#filter").value;
+  document.querySelector("#products").innerHTML = products
+    .map((product, index) => ({ product, index }))
+    .filter(({ product }) => filter === "all" || product[1] === filter)
+    .map(
+      ({ product, index }) =>
+        '<article class="product"><img src="' +
+        product[3] +
+        '" alt="' +
+        product[0] +
+        '"><h3>' +
+        product[0] +
+        '</h3><p class="description">' +
+        product[4] +
+        '</p><p>' +
+        money(product[2]) +
+        '</p><button onclick="add(' +
+        index +
+        ')">ADD TO BAG +</button></article>',
+    )
+    .join("");
+}
+
+function add(index) {
+  cart.push(index);
+  document.querySelector("#count").textContent = cart.length;
+  renderCart();
+}
+
+function renderCart() {
+  document.querySelector("#items").innerHTML =
+    cart
+      .map(
+        (index) =>
+          "<p>" +
+          products[index][0] +
+          " — " +
+          money(products[index][2]) +
+          "</p>",
+      )
+      .join("") || "<p>Your bag is empty.</p>";
+  document.querySelector("#total").textContent =
+    "Subtotal: " +
+    money(cart.reduce((sum, index) => sum + products[index][2], 0));
+}
+
+document.querySelector("#filter").onchange = render;
+document.querySelector("#bag").onclick = () =>
+  document.querySelector("#cartdlg").showModal();
+document.querySelector("#close").onclick = () =>
+  document.querySelector("#cartdlg").close();
+document.querySelector("#menu").onclick = () =>
+  document.querySelector("#nav").classList.toggle("show");
+document.querySelector("#year").textContent = new Date().getFullYear();
+
+document.querySelector("#order").onsubmit = (event) => {
+  event.preventDefault();
+  const details = Object.fromEntries(new FormData(event.target));
+  const items = cart
+    .map((index) => products[index][0] + " " + money(products[index][2]))
+    .join("\n");
+  const total = cart.reduce((sum, index) => sum + products[index][2], 0);
+  const number = (config.whatsappNumber || "").replace(/\D/g, "");
+
+  if (number.length < 10) {
+    alert(
+      "Store WhatsApp number has not been configured yet. Please contact the owners.",
+    );
+    return;
+  }
+
+  const message = encodeURIComponent(
+    "ACCARDI ORDER\n" +
+      items +
+      "\nTotal: " +
+      money(total) +
+      "\nName: " +
+      details.name +
+      "\nPhone: " +
+      details.phone +
+      "\nAddress: " +
+      details.address +
+      "\nPayment: " +
+      details.payment,
+  );
+  window.open(
+    "https://wa.me/" + number + "?text=" + message,
+    "_blank",
+  );
+};
+
+render();
+renderCart();
