@@ -248,7 +248,7 @@ function updateSendNote() {
   const channel = document.querySelector('input[name="channel"]:checked').value;
   elements.sendNote.textContent =
     channel === "sms"
-      ? "SMS opens a message to the mobile number you enter above."
+      ? "SMS opens a message to ACCARDI at +91 81716 87709. Your mobile number is included in the order details."
       : "WhatsApp sends your order directly to ACCARDI.";
 }
 
@@ -325,17 +325,15 @@ elements.orderForm.addEventListener("submit", (event) => {
 
   const details = Object.fromEntries(new FormData(elements.orderForm));
   const isSms = details.channel === "sms";
-  const number = isSms
-    ? details.phone.trim().replace(/[^\d+]/g, "")
-    : getStoreNumber();
+  const number = getStoreNumber();
 
-  if (isSms && !/^\+?\d{10,15}$/.test(number)) {
-    showToast("Enter a valid mobile number to continue with SMS.");
+  if (isSms && !/^\+?\d[\d\s()-]{8,18}\d$/.test(details.phone.trim())) {
+    showToast("Enter a valid contact number for your order.");
     document.querySelector('#order-form input[name="phone"]').focus();
     return;
   }
-  if (!isSms && number.length < 10) {
-    showToast("The store WhatsApp number is not configured. Please contact ACCARDI.");
+  if (number.length < 10) {
+    showToast("The store contact number is not configured. Please contact ACCARDI.");
     return;
   }
 
