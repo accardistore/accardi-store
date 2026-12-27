@@ -8,11 +8,11 @@ const products = [
     "White long-sleeve football jersey with red-and-black trim, an AC Milan crest and a 2007 Champions League final detail.",
   ],
   [
-    "Manchester United Black Short-Sleeve Jersey",
+    "Manchester United Blue Short-Sleeve Jersey",
     "Shirts",
     488,
     "images/manchester-united-black-short-sleeve.jpeg",
-    "Black short-sleeve jersey with red piping, a Manchester United crest and an AIG chest graphic.",
+    "Blue short-sleeve jersey with red piping, a Manchester United crest and an AIG chest graphic.",
   ],
   [
     "Manchester United Black Long-Sleeve Jersey",
