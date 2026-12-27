@@ -84,22 +84,22 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 
 const channelInputs = document.querySelectorAll('input[name="channel"]');
 const sendNote = document.querySelector("#send-note");
+const phoneInput = document.querySelector('#order input[name="phone"]');
 
 function getStoreNumber() {
   return (config.storeNumber || config.whatsappNumber || "").replace(/\D/g, "");
 }
 
+function updateSendNote() {
+  const channel = document.querySelector('input[name="channel"]:checked').value;
+  sendNote.textContent =
+    channel === "sms"
+      ? "SMS opens a message to the phone number you enter above."
+      : "WhatsApp sends your order to the store.";
+}
+
 channelInputs.forEach((input) => {
-  input.onchange = () => {
-    const number = getStoreNumber();
-    const displayNumber = number
-      ? "+" + number.slice(0, -10) + " " + number.slice(-10).replace(/(\d{5})(\d{5})/, "$1 $2")
-      : "the store";
-    sendNote.textContent =
-      input.value === "sms"
-        ? "Opening your SMS app to send to " + displayNumber + "."
-        : "Opening WhatsApp to send to " + displayNumber + ".";
-  };
+  input.onchange = updateSendNote;
 });
 
 document.querySelector("#order").onsubmit = (event) => {
@@ -109,13 +109,25 @@ document.querySelector("#order").onsubmit = (event) => {
     alert("Your bag is empty. Please add at least one item before sending an order.");
     return;
   }
+  if (details.channel === "sms" && !details.phone.trim()) {
+    phoneInput.focus();
+    phoneInput.reportValidity();
+    return;
+  }
   const items = cart
     .map((index) => products[index][0] + " " + money(products[index][2]))
     .join("\n");
   const total = cart.reduce((sum, index) => sum + products[index][2], 0);
-  const number = getStoreNumber();
+  const number = details.channel === "sms"
+    ? details.phone.trim().replace(/[^\d+]/g, "")
+    : getStoreNumber();
 
-  if (number.length < 10) {
+  if (details.channel === "sms" && !/^\+?\d{10,15}$/.test(number)) {
+    alert("Please enter a valid mobile number for SMS.");
+    phoneInput.focus();
+    return;
+  }
+  if (details.channel !== "sms" && number.length < 10) {
     alert(
       "Store mobile number has not been configured yet. Please contact the owners.",
     );
@@ -138,7 +150,7 @@ document.querySelector("#order").onsubmit = (event) => {
   );
 
   if (details.channel === "sms") {
-    window.location.href = "sms:+".concat(number, "?body=", message);
+    window.location.href = "sms:".concat(number, "?body=", message);
   } else {
     window.open("https://wa.me/" + number + "?text=" + message, "_blank");
   }
