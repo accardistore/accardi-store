@@ -33,6 +33,7 @@ const products = [
 ];
 
 const money = (amount) => "₹" + amount.toLocaleString("en-IN");
+const SHIPPING_CHARGE = 99;
 const cart = new Map();
 const elements = {
   bagCount: document.querySelector("#bag-count"),
@@ -134,7 +135,9 @@ function renderProducts() {
 
 function renderBag() {
   const count = getCartCount();
-  const total = getCartTotal();
+  const subtotal = getCartTotal();
+  const shipping = cart.size ? SHIPPING_CHARGE : 0;
+  const total = subtotal + shipping;
   elements.bagCount.textContent = count;
   elements.bagHeadingCount.textContent = `(${count})`;
   document.querySelector("#bag-trigger").setAttribute(
@@ -165,15 +168,11 @@ function renderBag() {
     : '<div class="empty-bag"><span>✳</span><p>Your bag is waiting for its first favourite.</p><button class="text-link" type="button" data-close="bag-dialog">DISCOVER THE EDIT <span aria-hidden="true">↗</span></button></div>';
 
   elements.bagTotal.innerHTML = `
-    <span>SUBTOTAL</span>
-    <strong>${money(total)}</strong>
+    <div class="bag-total-row"><span>SUBTOTAL</span><strong>${money(subtotal)}</strong></div>
+    <div class="bag-total-row"><span>SHIPPING</span><strong>${money(shipping)}</strong></div>
+    <div class="bag-total-row bag-grand-total"><span>TOTAL</span><strong>${money(total)}</strong></div>
   `;
-  const shippingRemainder = Math.max(1999 - total, 0);
-  elements.shippingProgress.innerHTML =
-    total >= 1999
-      ? "<span>✳ You’ve unlocked complimentary shipping.</span>"
-      : `<span>Add ${money(shippingRemainder)} more for complimentary shipping.</span>
-         <div class="progress-track"><span style="width:${Math.min((total / 1999) * 100, 100)}%"></span></div>`;
+  elements.shippingProgress.textContent = "A flat ₹99 shipping charge applies to every order.";
 
   elements.orderForm.hidden = !cart.size;
 }
@@ -344,7 +343,7 @@ elements.orderForm.addEventListener("submit", (event) => {
     })
     .join("\n");
   const message = encodeURIComponent(
-    `ACCARDI ORDER\n${orderLines}\nSubtotal: ${money(getCartTotal())}\nName: ${details.name}\nPhone: ${details.phone}\nAddress: ${details.address}\nPayment: ${details.payment}`,
+    `ACCARDI ORDER\n${orderLines}\nSubtotal: ${money(getCartTotal())}\nShipping: ${money(SHIPPING_CHARGE)}\nTotal: ${money(getCartTotal() + SHIPPING_CHARGE)}\nName: ${details.name}\nPhone: ${details.phone}\nAddress: ${details.address}\nPayment: ${details.payment}`,
   );
 
   if (isSms) {

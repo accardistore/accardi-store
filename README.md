@@ -11,6 +11,7 @@ Owners and publishers: Kanishk and Alok.
 ## Before taking orders
 - Confirm each product's size, condition and stock availability.
 - WhatsApp and SMS orders use the same store mobile number configured in config.js.
+- A flat ₹99 shipping charge is added to every order.
 - Add your support email and verified UPI details as needed.
 - This starter sends order details through WhatsApp or SMS. It does not process card payments or automatically verify UPI payments. COD is available; payment gateway processing needs a secure backend and may incur transaction fees.
 

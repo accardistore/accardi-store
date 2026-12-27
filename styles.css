@@ -1133,17 +1133,28 @@ dialog::backdrop {
 
 .bag-total {
   padding: 15px 0;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  gap: 10px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+}
+
+.bag-total-row {
+  display: flex;
+  justify-content: space-between;
   font-size: 9px;
   letter-spacing: 1px;
 }
 
-.bag-total strong {
+.bag-total-row strong {
   font-size: 13px;
   letter-spacing: 0;
+}
+
+.bag-total-row.bag-grand-total {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
 }
 
 .order-form {
