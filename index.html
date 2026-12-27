@@ -1,7 +1,163 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4e7ec"><title>ACCARDI — Timeless Design. Modern Essence.</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
-<body><div class="top">COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹1,999 <span>INDIA</span></div><header><button id="menu">☰</button><a class="logo" href="#">ACCARDI</a><nav id="nav"><a href="#shop">NEW IN</a><a href="#shop">WOMEN</a><a href="#shop">MEN</a><a href="#story">COLLECTIONS</a></nav><button id="bag">BAG (<b id="count">0</b>)</button></header>
-<section class="hero"><div><small>SPRING / SUMMER 2026</small><h1>Timeless Design.<br>Modern Essence.</h1><p>Discover effortless pieces crafted for a life well-lived.</p><a class="btn" href="#shop">DISCOVER THE COLLECTION</a></div></section>
-<main id="shop"><div class="sectionhead"><div><small>THE ACCARDI EDIT</small><h2>Considered essentials</h2></div><select id="filter"><option value="all">All pieces</option><option>Shirts</option></select></div><div class="products" id="products"></div></main>
-<section class="story" id="story"><small>THE ART OF EVERYDAY</small><h2>Less, but considered.</h2><p>Modern essentials, thoughtful details and enduring silhouettes. A wardrobe designed to feel like you.</p></section><footer><a class="logo" href="#">ACCARDI</a><span>© <span id="year"></span> ACCARDI. OWNED & PUBLISHED BY KANISHK AND ALOK.</span><a href="https://wa.me/918171687709" aria-label="Message ACCARDI on WhatsApp">WHATSAPP: +91 81716 87709</a></footer>
-<dialog id="cartdlg"><button id="close" class="close">×</button><h2>Your bag</h2><div id="items"></div><p id="total"></p><form id="order"><label>Full name<input name="name" required></label><label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label><label>Delivery address<textarea name="address" required></textarea></label><label>Payment<select name="payment"><option>Cash on Delivery</option><option>UPI (manual confirmation)</option></select></label><fieldset class="send-method"><legend>Send order via</legend><label><input type="radio" name="channel" value="whatsapp" checked>WhatsApp</label><label><input type="radio" name="channel" value="sms">SMS</label></fieldset><button class="btn" type="submit">SEND ORDER</button></form><small id="send-note">WhatsApp sends your order to the store. SMS opens a message to the phone number you enter above.</small><small>UPI payment is confirmed manually. No card payment processing is enabled yet.</small></dialog><script src="config.js"></script><script src="script.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e4e7ec">
+    <meta name="description" content="Discover ACCARDI's considered collection of football-inspired jerseys and modern essentials.">
+    <title>ACCARDI — Made for the moments that matter</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="announcement">
+      <span>COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹1,999</span>
+      <span>MADE FOR INDIA <span class="announcement-mark">✳</span></span>
+    </div>
+
+    <header class="site-header">
+      <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="wordmark" href="#home" aria-label="ACCARDI home">ACCARDI<span>®</span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#shop">SHOP ALL</a>
+        <a href="#story">OUR APPROACH</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-link" href="#shop">THE EDIT <span>↘</span></a>
+        <button class="bag-trigger" id="bag-trigger" type="button" aria-label="Open shopping bag, 0 items">
+          BAG <span class="bag-count" id="bag-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-image" role="img" aria-label="Fashion editorial campaign"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>THE ACCARDI COLLECTION · 2026</p>
+          <h1 id="hero-title">Wear what<br>moves <em>you.</em></h1>
+          <p class="hero-description">Everyday pieces, inspired by the game and made for your own story.</p>
+          <a class="button button-light" href="#shop">EXPLORE THE COLLECTION <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-side-note">A LITTLE LESS ORDINARY <span>—</span> ALWAYS ACCARDI</div>
+        <a class="hero-scroll" href="#shop" aria-label="Scroll to shop"><span></span>SCROLL TO DISCOVER</a>
+        <div class="hero-index">01 <span>/</span> 01</div>
+      </section>
+
+      <section class="intro-strip" aria-label="Brand values">
+        <p>THOUGHTFUL BY DESIGN</p><span>✳</span>
+        <p>MADE FOR EVERY DAY</p><span>✳</span>
+        <p>ROOTED IN THE GAME</p><span>✳</span>
+        <p>THOUGHTFUL BY DESIGN</p>
+      </section>
+
+      <section class="shop-section" id="shop" aria-labelledby="shop-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span>THE ACCARDI EDIT</p>
+            <h2 id="shop-title">Pieces with <em>presence.</em></h2>
+          </div>
+          <p class="section-aside">A considered lineup of statement jerseys.<br>Find the one that feels like you.</p>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="category-tabs" role="group" aria-label="Filter products">
+            <button type="button" class="category-tab is-active" data-category="all" aria-pressed="true">ALL PIECES <span id="all-count">03</span></button>
+            <button type="button" class="category-tab" data-category="Shirts" aria-pressed="false">JERSEYS <span>03</span></button>
+          </div>
+          <div class="toolbar-right">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+              <input id="product-search" type="search" placeholder="Find your piece" aria-label="Search products">
+            </label>
+            <label class="sort-label" for="sort-products">SORT</label>
+            <select id="sort-products" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="product-grid" id="products" aria-live="polite"></div>
+        <div class="shop-endnote"><span>THAT'S THE EDIT.</span><span>THREE PIECES. ENDLESS WAYS TO MAKE THEM YOURS.</span></div>
+      </section>
+
+      <section class="story-section" id="story" aria-labelledby="story-title">
+        <div class="story-image-wrap">
+          <img src="images/manchester-united-black-long-sleeve.jpeg" alt="Manchester United long-sleeve jersey from the ACCARDI collection" loading="lazy">
+          <span class="image-stamp">ACCARDI<br>EST. 2024</span>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span>THE ART OF EVERYDAY</p>
+          <h2 id="story-title">Less noise.<br><em>More feeling.</em></h2>
+          <p>We believe what you wear should feel like you. ACCARDI brings together the energy of the game and the ease of everyday dressing—pieces to live in, make memories in, and come back to.</p>
+          <a class="text-link" href="#shop">GET TO KNOW THE EDIT <span aria-hidden="true">↗</span></a>
+          <div class="story-number">01<span> / THE ACCARDI WAY</span></div>
+        </div>
+      </section>
+
+      <section class="contact-band" id="contact">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span>GOOD TASTE, GOOD COMPANY</p>
+          <h2>Need a hand<br>with your order?</h2>
+        </div>
+        <a class="button button-light" href="https://wa.me/918171687709" target="_blank" rel="noreferrer">CHAT WITH US ON WHATSAPP <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a class="wordmark footer-wordmark" href="#home">ACCARDI<span>®</span></a>
+        <p>Timeless design.<br><em>Modern essence.</em></p>
+        <a class="back-top" href="#home">BACK TO TOP <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> ACCARDI. OWNED & PUBLISHED BY KANISHK AND ALOK.</span>
+        <span>MADE WITH INTENTION · INDIA</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="quick-view" id="quick-view" aria-labelledby="quick-title">
+      <button class="dialog-close" type="button" data-close="quick-view" aria-label="Close quick view">×</button>
+      <div class="quick-content" id="quick-content"></div>
+    </dialog>
+
+    <dialog class="bag-dialog" id="bag-dialog" aria-labelledby="bag-title">
+      <div class="bag-heading">
+        <div><p class="eyebrow eyebrow-dark">YOUR PICKS</p><h2 id="bag-title">Your bag <span id="bag-heading-count">(0)</span></h2></div>
+        <button class="dialog-close" type="button" data-close="bag-dialog" aria-label="Close shopping bag">×</button>
+      </div>
+      <div class="bag-items" id="bag-items"></div>
+      <div class="shipping-progress" id="shipping-progress"></div>
+      <div class="bag-total" id="bag-total"></div>
+      <form class="order-form" id="order-form">
+        <h3>Delivery details</h3>
+        <div class="form-grid">
+          <label>FULL NAME<input name="name" autocomplete="name" required></label>
+          <label>MOBILE NUMBER<input name="phone" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label>DELIVERY ADDRESS<textarea name="address" autocomplete="street-address" rows="2" required></textarea></label>
+        <label>PAYMENT<select name="payment"><option>Cash on Delivery</option><option>UPI (manual confirmation)</option></select></label>
+        <fieldset class="send-method">
+          <legend>SEND ORDER VIA</legend>
+          <label><input type="radio" name="channel" value="whatsapp" checked> WhatsApp</label>
+          <label><input type="radio" name="channel" value="sms"> SMS</label>
+        </fieldset>
+        <p class="send-note" id="send-note">WhatsApp sends your order to the store. SMS opens a message to the phone number you enter above.</p>
+        <button class="button button-dark order-submit" type="submit">SEND MY ORDER <span aria-hidden="true">↗</span></button>
+        <p class="payment-note">UPI is confirmed manually. Secure card payments are not enabled.</p>
+      </form>
+    </dialog>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
